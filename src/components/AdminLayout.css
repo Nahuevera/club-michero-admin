@@ -1,0 +1,19 @@
+.admin-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; height: 100vh; left: 0; top: 0; z-index: 100; transition: width 0.25s ease; overflow: hidden; }
+.admin-layout.collapsed .sidebar { width: 68px; }
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px; border-bottom: 1px solid var(--border); min-height: 72px; }
+.sidebar-logo { display: flex; align-items: center; gap: 10px; }
+.sidebar-logo > span { font-size: 1.6rem; flex-shrink: 0; }
+.sidebar-logo strong { display: block; font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--pink); }
+.sidebar-logo p { font-size: 0.68rem; color: var(--text-muted); margin: 0; }
+.sidebar-toggle { background: none; border: 1px solid var(--border2); border-radius: 6px; color: var(--text-muted); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; transition: color 0.2s, border-color 0.2s; }
+.sidebar-toggle:hover { color: var(--pink); border-color: var(--pink); }
+.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 500; color: var(--text-muted); transition: background 0.2s, color 0.2s; white-space: nowrap; }
+.nav-item:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.nav-item.active { background: rgba(221,55,131,0.12); color: var(--pink); border-left: 3px solid var(--pink); }
+.nav-icon { font-size: 1rem; flex-shrink: 0; width: 20px; text-align: center; }
+.sidebar-logout { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--border); background: none; border-left: none; border-right: none; border-bottom: none; color: var(--text-muted); font-size: 0.88rem; width: 100%; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+.sidebar-logout:hover { color: var(--red); background: rgba(229,57,53,0.08); }
+.admin-main { flex: 1; margin-left: 240px; padding: 32px; min-height: 100vh; transition: margin-left 0.25s ease; }
+.admin-layout.collapsed .admin-main { margin-left: 68px; }

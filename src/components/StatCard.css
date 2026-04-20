@@ -1,0 +1,17 @@
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; transition: transform 0.2s; position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.stat-card--pink::before   { background: var(--pink);   }
+.stat-card--golden::before { background: var(--golden); }
+.stat-card--green::before  { background: var(--green);  }
+.stat-card--red::before    { background: var(--red);    }
+.stat-card--blue::before   { background: #42A5F5;       }
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card-top { margin-bottom: 14px; }
+.stat-icon { font-size: 1.6rem; }
+.stat-value { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 6px; line-height: 1; }
+.stat-card--pink   .stat-value { color: var(--pink);   }
+.stat-card--golden .stat-value { color: var(--golden); }
+.stat-card--green  .stat-value { color: var(--green);  }
+.stat-card--red    .stat-value { color: var(--red);    }
+.stat-card--blue   .stat-value { color: #42A5F5;       }
+.stat-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }

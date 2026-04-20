@@ -1,0 +1,312 @@
+/* ────────────────────────────────────────────
+   MichiDelMes.css  —  sistema de sorteo
+   Variables esperadas del tema global:
+   --radius, --golden, --surface2, --text,
+   --text-muted, --border2
+──────────────────────────────────────────── */
+
+/* ── Card unificada: sorteo + ganador ── */
+.sorteo-card {
+  background: linear-gradient(135deg, rgba(255,215,0,0.08) 0%, rgba(221,55,131,0.08) 100%);
+  border: 1px solid rgba(255,215,0,0.30);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header: título a la izquierda, botones a la derecha */
+.sorteo-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sorteo-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sorteo-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Grupo de botones */
+.sorteo-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Botón sorteo ── */
+.btn-sorteo {
+  background: var(--golden);
+  color: #1a1a1a;
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 20px rgba(255,215,0,0.25);
+}
+
+.btn-sorteo:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-sorteo:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sorteo-icon {
+  font-size: 1rem;
+  display: inline-block;
+}
+
+.btn-sorteo--spinning .sorteo-icon {
+  animation: spin 0.6s linear infinite;
+}
+
+/* ── Botón confirmar ganador ── */
+.winner-confirm-btn {
+  background: var(--golden);
+  color: #1a1a1a;
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 20px rgba(255,215,0,0.25);
+}
+
+.winner-confirm-btn:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.winner-confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Reveal del ganador ── */
+.winner-reveal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,215,0,0.15);
+  transition: opacity 0.15s;
+}
+
+.winner-reveal--spinning {
+  opacity: 0.65;
+}
+
+/* Foto */
+.winner-photo {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.winner-photo-inner {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--golden);
+  box-shadow: 0 0 24px rgba(255,215,0,0.25);
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.winner-reveal--spinning .winner-photo-inner {
+  border-color: rgba(255,215,0,0.30);
+  box-shadow: none;
+}
+
+.winner-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.winner-crown {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+/* Info */
+.winner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.winner-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--golden);
+  margin-bottom: 2px;
+}
+
+.winner-label--spinning {
+  color: rgba(255,215,0,0.45);
+  animation: label-pulse 0.5s ease-in-out infinite alternate;
+}
+
+.winner-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.winner-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.winner-note {
+  font-size: 0.80rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* ── Tabla de participantes ── */
+.ranking-row--winner td {
+  background: rgba(255,215,0,0.05);
+}
+
+.ranking-row--highlight td {
+  background: rgba(255,215,0,0.10);
+  transition: background 0.08s;
+}
+
+.ranking-medal {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ranking-photo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border2);
+}
+
+.ranking-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Animaciones ── */
+@keyframes wiggle {
+  0%,100% { transform: translateX(-50%) rotate(0deg); }
+  25%      { transform: translateX(-50%) rotate(-10deg); }
+  75%      { transform: translateX(-50%) rotate(10deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes label-pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .sorteo-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sorteo-card-actions {
+    width: 100%;
+  }
+
+  .sorteo-card-actions .btn-sorteo,
+  .sorteo-card-actions .winner-confirm-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .winner-reveal {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .winner-photo {
+    align-self: center;
+  }
+
+  .winner-meta {
+    justify-content: center;
+  }
+
+  .winner-note {
+    max-width: 100%;
+  }
+}
+
+/* ── Fila excluida (sin foto) ── */
+.ranking-row--excluded td {
+  opacity: 0.55;
+}
+.ranking-row--excluded:hover td {
+  opacity: 0.75;
+  background: rgba(255,215,0,0.03);
+}
