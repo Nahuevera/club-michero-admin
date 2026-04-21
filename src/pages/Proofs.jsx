@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { adminApi } from '../services/adminApi';
 import './Dashboard.css';
-
+const BACKEND_URL = 'https://club-michero-backend.onrender.com';
+const imgUrl = (url) => !url ? null : url.startsWith('http') ? url : `${BACKEND_URL}${url}`;
 const formatSubId = (id) => `AA${354 + id}`;
 const OFFSET = 354;
 
@@ -194,15 +195,11 @@ export default function Proofs() {
                     <td>
                       {p.file_url && p.file_url !== ''
                         ? p.file_url.match(/\.(jpg|jpeg|png|webp)$/i)
-                          ? <img
-                              src={p.file_url}
-                              alt="comprobante"
-                              className="proof-thumb"
-                              onClick={() => setModal(p)}
-                            />
+                          ? <img src={imgUrl(p.file_url)} alt="comprobante" className="proof-thumb" onClick={() => setModal(p)} />
+
                           : <button
                               className="btn-verify btn-verify--ghost"
-                              onClick={() => window.open(p.file_url)}
+                            onClick={() => window.open(imgUrl(p.file_url))}
                             >📄 PDF</button>
                         : <span className="manual-badge">⚡ Manual</span>
                       }
@@ -281,9 +278,9 @@ export default function Proofs() {
         <div className="modal-overlay" onClick={() => setModal(null)}>
           <div className="modal-box" onClick={e => e.stopPropagation()}>
             <h3>Comprobante #{formatSubId(modal.subscription_id)}</h3>
-            {modal.file_url && modal.file_url !== '' && (
-              <img src={modal.file_url} alt="comprobante" />
-            )}
+{modal.file_url && modal.file_url !== '' && (
+  <img src={imgUrl(modal.file_url)} alt="comprobante" />
+)}
             <div className="modal-info">
               <strong>Suscriptor:</strong> {modal.full_name} ({modal.email})<br />
               <strong>Plan:</strong> {modal.plan}<br />
