@@ -2,6 +2,9 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { adminApi } from '../services/adminApi';
 import './Dashboard.css';
 import './Michidelmes.css';
+// Agregar al inicio del archivo, después de los imports:
+const BACKEND_URL = 'https://club-michero-backend.onrender.com';
+const imgUrl = (url) => !url ? null : url.startsWith('http') ? url : `${BACKEND_URL}${url}`;
 
 export default function MichiDelMes() {
   const [candidates, setCandidates] = useState([]);   // con foto → sorteo
@@ -198,7 +201,7 @@ export default function MichiDelMes() {
                 <div className="winner-photo">
                   <div className="winner-photo-inner">
                     {winner.photo_url
-                      ? <img src={winner.photo_url} alt={winner.name} />
+                      ? <img src={imgUrl(winner.photo_url)} alt={winner.name} />
                       : <span>🐱</span>
                     }
                   </div>
@@ -268,7 +271,7 @@ export default function MichiDelMes() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                           <div className="ranking-photo">
                             {cat.photo_url
-                              ? <img src={cat.photo_url} alt={cat.name} />
+                              ? <img src={imgUrl(cat.photo_url)} alt={cat.name} />
                               : <span style={{ fontSize: '1.2rem' }}>🐱</span>
                             }
                           </div>
